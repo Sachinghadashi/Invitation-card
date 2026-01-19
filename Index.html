@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Beautiful Invitation Card Maker</title>
+
+<!-- html2canvas for download -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  margin:0;
+  padding:20px;
+  background: linear-gradient(135deg,#fbc2eb,#a6c1ee);
+}
+
+/* CONTAINER */
+.container{
+  max-width:1200px;
+  margin:auto;
+}
+
+h1{
+  text-align:center;
+  color:#4a154b;
+  margin-bottom:30px;
+}
+
+/* LAYOUT */
+.editor{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+/* FORM */
+.form{
+  width:320px;
+  background:white;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+.form input,
+.form textarea,
+.form select{
+  width:100%;
+  padding:10px;
+  margin-bottom:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:14px;
+}
+
+.form textarea{
+  height:90px;
+  resize:none;
+}
+
+.form button{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+  color:white;
+}
+
+.previewBtn{
+  background:#ff7a18;
+}
+
+.downloadBtn{
+  background:#2ecc71;
+}
+
+/* CARD PREVIEW */
+.preview{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  width:360px;
+  height:520px;
+  padding:30px;
+  border-radius:20px;
+  color:white;
+  text-align:center;
+  position:relative;
+  box-shadow:0 25px 50px rgba(0,0,0,0.35);
+  background-size:cover;
+  background-position:center;
+  overflow:hidden;
+}
+
+/* DARK OVERLAY */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+}
+
+.card-content{
+  position:relative;
+  z-index:2;
+}
+
+/* TEXT */
+.card h2{
+  font-size:30px;
+  margin-bottom:10px;
+  letter-spacing:1px;
+}
+
+.card h3{
+  font-size:22px;
+  margin-bottom:15px;
+}
+
+.card p{
+  font-size:16px;
+  margin:8px 0;
+}
+
+/* THEMES */
+.theme-wedding{
+  background-image:url("https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac");
+}
+
+.theme-birthday{
+  background-image:url("https://images.unsplash.com/photo-1513151233558-d860c5398176");
+}
+
+.theme-party{
+  background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee");
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .card{
+    width:300px;
+    height:auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>💖 Beautiful Invitation Card Maker</h1>
+
+  <div class="editor">
+
+    <!-- FORM -->
+    <div class="form">
+      <input type="text" id="title" placeholder="Event Title">
+      <input type="text" id="name" placeholder="Name">
+      <input type="date" id="date">
+      <input type="text" id="venue" placeholder="Venue">
+      <textarea id="message" placeholder="Message"></textarea>
+
+      <select id="theme">
+        <option value="theme-wedding">Wedding Invitation</option>
+        <option value="theme-birthday">Birthday Party</option>
+        <option value="theme-party">Celebration Party</option>
+      </select>
+
+      <button class="previewBtn" onclick="updateCard()">Preview Card</button>
+      <button class="downloadBtn" onclick="downloadCard()">Download Card</button>
+    </div>
+
+    <!-- PREVIEW -->
+    <div class="preview">
+      <div id="card" class="card theme-wedding">
+        <div class="card-content">
+          <h2 id="cardTitle">You're Invited</h2>
+          <h3 id="cardName">Your Name</h3>
+          <p id="cardMessage">Join us for a special celebration</p>
+          <p><b>Date:</b> <span id="cardDate">--</span></p>
+          <p><b>Venue:</b> <span id="cardVenue">--</span></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function updateCard(){
+  document.getElementById("cardTitle").innerText =
+    document.getElementById("title").value || "You're Invited";
+
+  document.getElementById("cardName").innerText =
+    document.getElementById("name").value || "Your Name";
+
+  document.getElementById("cardMessage").innerText =
+    document.getElementById("message").value || "Join us for a special celebration";
+
+  document.getElementById("cardDate").innerText =
+    document.getElementById("date").value || "--";
+
+  document.getElementById("cardVenue").innerText =
+    document.getElementById("venue").value || "--";
+
+  const theme = document.getElementById("theme").value;
+  document.getElementById("card").className = "card " + theme;
+}
+
+function downloadCard(){
+  const card = document.getElementById("card");
+  html2canvas(card).then(canvas=>{
+    const link = document.createElement("a");
+    link.download = "invitation-card.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+}
+</script>
+
+</body>
+</html>
